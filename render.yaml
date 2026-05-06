@@ -1,0 +1,23 @@
+services:
+  # ── Backend ──────────────────────────────────────────────
+  - type: web
+    name: subtitleai-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # Set this in Render dashboard
+      - key: PORT
+        value: 3001
+      - key: FRONTEND_URL
+        value: https://subtitleai-frontend.onrender.com
+
+  # ── Frontend ─────────────────────────────────────────────
+  - type: web
+    name: subtitleai-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    envVars:
+      - key: VITE_API_URL
+        value: https://subtitleai-backend.onrender.com

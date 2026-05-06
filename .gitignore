@@ -1,0 +1,8 @@
+node_modules/
+.env
+dist/
+backend/uploads/
+backend/audio/
+backend/outputs/
+*.log
+.DS_Store
